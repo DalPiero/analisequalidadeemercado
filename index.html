@@ -1,0 +1,92 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biblioteca Dal Piero | Laboratório de Leitura</title>
+<meta name="description" content="Descubra livros, avalie sinopses, traduza trechos e gere pareceres de viabilidade editorial.">
+<link rel="canonical" href="https://leitura.fadal573536.chatgpt.site/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Biblioteca Dal Piero">
+<meta property="og:url" content="https://leitura.fadal573536.chatgpt.site/">
+<meta property="og:title" content="Biblioteca Dal Piero | Laboratório de Leitura">
+<meta property="og:description" content="Descubra livros, avalie sinopses, traduza trechos e gere pareceres de viabilidade editorial.">
+<meta property="og:image" content="https://leitura.fadal573536.chatgpt.site/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Livro aberto iluminado em uma biblioteca">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Biblioteca Dal Piero | Laboratório de Leitura">
+<meta name="twitter:description" content="Descubra livros, avalie sinopses, traduza trechos e gere pareceres de viabilidade editorial.">
+<meta name="twitter:image" content="https://leitura.fadal573536.chatgpt.site/compartilhar.jpg">
+<meta name="twitter:image:alt" content="Livro aberto iluminado em uma biblioteca"><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48"><link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<header><div class="wrap nav"><a class="brand" href="#">Biblioteca <b>Dal Piero</b></a><nav aria-label="Navegação"><a href="#teste">Teste de leitura</a><a href="#tradutor">Tradução e áudio</a><a href="#painel">Painel</a><a href="#viabilidade">Avaliação de originais</a></nav><button type="button" id="shareSite" class="secondary">Compartilhar site</button></div></header><p id="shareSiteStatus" class="wrap" role="status" hidden></p>
+<main><section class="hero"><div class="wrap hero-grid"><div><p class="eyebrow">BIBLIOTECA CLUBE LINKS E URLS</p><h1>Laboratório<br>de Leitura</h1><p class="lead">Descubra livros, compare sinopses e traduza trechos para aproximar leitores de novas obras.</p><p class="credit">Totalmente criado por inteligência artificial avançada (GPT). Mediado por humanos, que conferem os resultados e tomam as decisões editoriais.</p><a class="button" href="#teste">Experimentar o teste</a></div><div class="art" role="img" aria-label="Livro aberto sobre uma mesa de leitura"></div></div></section>
+<div class="wrap"><section class="benefits" aria-label="Benefícios"><div><h2>Entenda a intenção</h2><p>Ouça o que o leitor faria e descubra o motivo com as palavras dele.</p></div><div><h2>Compare com evidências</h2><p>Veja a intenção escrita, as aberturas de amostras e a revisão humana lado a lado.</p></div><div><h2>Amplie o acesso</h2><p>Traduza trechos e ouça o resultado quando houver voz disponível no dispositivo.</p></div></section>
+<section class="card" id="catalogo"><h2>Consultar o catálogo ou carregar o livro ou URL</h2>
+<button type="button" id="toggleFlow" class="secondary" aria-expanded="false" aria-controls="readingFlow">Mostrar fluxo</button>
+<div id="readingFlow" hidden>
+ <h3>Da escolha do livro ao resultado</h3>
+ <ol>
+ <li><strong>Escolha a obra.</strong> <a href="#query" id="flowSearch">Buscar por título, tema ou tipo de leitura</a> ou <a href="#bookForm" id="flowUpload">carregar um arquivo, inserir a URL da obra ou do audiolivro</a>. Na obra escolhida, clique em <strong>Usar na próxima pergunta</strong>.</li>
+ <li><strong>Responda à pergunta.</strong> <a href="#teste">Ir ao teste de leitura</a>, escreva o que faria e registre a resposta. Abra a amostra se estiver disponível e quiser consultá-la.</li>
+ <li><strong>Confira o resultado.</strong> <a href="#painel">Abrir o painel editorial</a>, localize a resposta e consulte o cálculo automático de SSR. A revisão humana é opcional. O painel também permite baixar os dados em CSV.</li>
+ </ol>
+ <p><strong>Se precisar traduzir a obra</strong>, abra <a href="#tradutor">Tradução e áudio</a> e use o arquivo selecionado.</p>
+</div>
+<form id="search"><label for="query">Título, tema ou tipo de leitura</label><div class="row"><input id="query" required placeholder="Ex.: poemas sobre tempo e recomeço"><button>Buscar</button></div></form><div id="found" aria-live="polite"></div><a href="https://bit.ly/Livros_Publicados" target="_blank" rel="noopener">Ver catálogo de obras publicadas</a><details id="bookDetails"><summary>Carregar um livro ou informar uma URL</summary><form id="bookForm"><label for="bookTitle">Título da obra</label><input id="bookTitle" required maxlength="240"><label for="bookSynopsis">Sinopse da obra</label><textarea id="bookSynopsis" maxlength="3000" placeholder="Cole a sinopse que o leitor deve avaliar."></textarea><label for="bookFile">Arquivo do livro (TXT ou Markdown UTF-8, até 800.000 palavras)</label><input id="bookFile" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown"><label for="bookUrl">URL da obra</label><input id="bookUrl" type="url" placeholder="https://…"><label for="audioUrl">URL do audiolivro</label><input id="audioUrl" type="url" placeholder="https://…"><label for="buyUrl">URL de compra digital</label><input id="buyUrl" type="url" placeholder="https://…"><label for="printUrl">URL de compra do livro impresso</label><input id="printUrl" type="url" placeholder="https://…"><label for="freeUrl">URL oficial para ler ou baixar gratuitamente</label><input id="freeUrl" type="url" placeholder="https://…"><p class="muted">Ao escolher um arquivo, o aplicativo extrai o texto, gera a análise e tenta traduzi-lo no dispositivo com os idiomas selecionados. O arquivo fica neste navegador durante a sessão.</p><button>Usar na próxima pergunta</button></form><p id="bookStatus" role="status"></p></details></section>
+<section class="card" id="teste"><p class="eyebrow">EXPERIMENTO EDITORIAL</p><h2>Você abriria este livro?</h2><p class="muted">Projeto demonstrativo de antologia poética. Cada sessão recebe uma sinopse ao acaso.</p><h3 id="surveyTitle">O Tempo que Volta em Verso</h3><div id="bookLinks" class="row"></div><button id="resetBook" type="button" class="secondary" hidden>Voltar à antologia de teste</button><blockquote id="synopsis"></blockquote><form id="survey"><label for="readerDecision">Depois de ler esta sinopse, o que você faria ou pensaria sobre este livro?</label>
+<select id="readerDecision" required><option value="">Escolha a sua reação principal</option>
+<option value="buy">Eu compraria o livro em formato digital</option><option value="print">Eu compraria o livro impresso</option>
+<option value="recommend">Eu indicaria o livro a alguém</option><option value="free">Eu procuraria uma versão gratuita nos programas do autor</option>
+<option value="price">Eu consideraria o preço alto</option><option value="irrelevant">O livro não parece relevante para mim</option>
+<option value="undecided">Ainda não decidi</option></select>
+<label for="readerReason">Por quê? (opcional)</label><textarea id="readerReason" maxlength="600" placeholder="Conte o que na sinopse ou nas condições da obra influenciou sua decisão."></textarea>
+<details><summary>Responder também ao teste de abertura da amostra (opcional)</summary><label for="response">O que você faria se uma amostra gratuita estivesse disponível agora? Por quê?</label><textarea id="response" maxlength="600" placeholder="Escreva em uma ou duas frases, sem dados pessoais."></textarea></details><div class="row"><button id="submitSurvey">Registrar resposta</button><button type="button" id="newTrial" class="secondary">Nova sessão de teste</button></div></form><p id="surveyStatus" role="status"></p><button id="openSample" class="secondary" type="button" hidden>Abrir amostra demonstrativa</button><div id="sample" hidden><div id="customSample" hidden></div><div id="demoSample"><p>O dia pousa no papel.<br>Guardo um verso para amanhã.<br>O tempo passa pela porta.<br>Deixo a porta entreaberta.</p><small>Poema original criado para este protótipo.</small></div></div></section>
+<section class="card" id="tradutor"><p class="eyebrow">TRADUTOR MULTILÍNGUE DAL PIERO</p><h2>Tradução em texto e áudio</h2><p>Escolha entre 130 idiomas no seletor. A tradução depende do par aceito pelo provedor e o áudio depende das vozes locais do seu dispositivo.</p><form id="translation"><label for="sourceText">Trecho a traduzir</label><textarea id="sourceText" placeholder="Cole um trecho ou o texto do livro, até 800.000 palavras."></textarea><div class="row"><button type="button" class="secondary" id="useBookText" disabled>Usar arquivo da obra selecionada</button></div><label for="translationFile">Ou carregue um livro para traduzir (TXT ou Markdown UTF-8)</label><input id="translationFile" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown"><p class="muted">Trechos curtos podem usar MyMemory com autorização. A tradução começa ao carregar o arquivo, com os idiomas selecionados. Arquivos e textos longos são processados em partes pelo tradutor local do Chrome, quando o navegador e o par de idiomas oferecem suporte. Mantenha a aba aberta para pausar e retomar.</p><div class="langs"><div><label for="sourceLang">Idioma original</label><select id="sourceLang"></select></div><div><label for="targetLang">Idioma da tradução</label><select id="targetLang"></select></div></div><label class="check"><input id="consent" type="checkbox"> Autorizo enviar este trecho ao serviço externo MyMemory quando o par exigir tradução. Evite dados pessoais ou texto confidencial.</label><div class="row"><button id="translate">Traduzir</button><button id="pauseTranslation" type="button" class="secondary" hidden>Pausar</button><button id="downloadTranslation" type="button" class="secondary" disabled>Baixar tradução em TXT</button><button type="button" class="secondary" id="speak" disabled>Ouvir tradução</button><button type="button" class="secondary" id="stop">Parar áudio</button></div></form><progress id="translationProgress" max="1" value="0" hidden aria-label="Progresso da tradução"></progress><p id="translationStatus" role="status"></p><label for="translated">Resultado editável para revisão humana</label><textarea id="translated" dir="auto" placeholder="A tradução aparece aqui."></textarea><a href="https://teaching-recipe-seagull.codepen.app/" target="_blank" rel="noopener">Abrir o Tradutor Dal Piero para documentos e livros completos</a></section>
+<section class="card" id="painel"><p class="eyebrow">MEDIAÇÃO HUMANA</p><h2>Painel editorial</h2><p>Dados de teste deste navegador. Confira as respostas originais, registre sua avaliação e exporte os dados. A classificação SSR usa um modelo multilíngue carregado sob demanda.</p><div id="stats" class="langs"></div>
+<p class="muted">Sessões são apresentações registradas neste navegador. Uma abertura de amostra e um clique em link são ações distintas. A SSR distribui o peso de uma resposta por cinco níveis de intenção.</p>
+<section class="chart-panel" aria-labelledby="chartHeading">
+ <h3 id="chartHeading">Gráficos dos resultados</h3>
+ <div class="langs">
+ <div><label for="chartType">Tipo de gráfico</label><select id="chartType">
+ <option value="bars">Barras agrupadas · comparar atividade</option>
+ <option value="ssr">Colunas · distribuição SSR</option>
+ <option value="funnel">Funil · percurso de leitura</option>
+ <option value="donut">Rosca · situação da revisão humana</option>
+ <option value="line">Linha · evolução das respostas</option>
+ </select></div>
+ <div><label for="chartScope">Resultados a exibir</label><select id="chartScope"></select></div>
+ </div>
+ <figure id="resultsChart" aria-live="polite"></figure>
+</section><section id="bookAnalysis" class="chart-panel" hidden aria-labelledby="bookAnalysisHeading"><h3 id="bookAnalysisHeading">Análise automática do livro</h3><div id="bookAnalysisBody"></div></section><section id="readerResults" class="chart-panel" aria-labelledby="readerResultsHeading"><h3 id="readerResultsHeading">Decisões dos leitores</h3><p class="muted">Intenções declaradas após a sinopse. Os cliques são registrados à parte.</p><div id="readerTotals"></div><div id="readerResponses"></div></section><div id="records"></div>
+<section class="chart-panel" aria-labelledby="reportHeading">
+ <h3 id="reportHeading">Relatório de interpretação dos resultados</h3>
+ <p>Baixe a análise das cinco visualizações para o recorte selecionado acima. O relatório explica os dados e suas aplicações para editores, leitores, escritores, bibliotecários e mediadores.</p>
+ <div id="reportRecommendations"></div>
+ <h4>Baixar o relatório completo</h4>
+ <div class="row"><button type="button" id="reportPdf">Baixar relatório em PDF</button><button type="button" id="reportDocx" class="secondary">Baixar relatório em Word (DOCX)</button></div>
+ <p id="reportStatus" role="status"></p>
+</section><div class="row"><button id="export" class="secondary">Exportar CSV</button><button id="clear" class="secondary">Apagar dados locais</button></div><p id="panelStatus" role="status"></p></section>
+<section class="card" id="viabilidade"><p class="eyebrow">EXPANSÃO DE PORTFÓLIO</p><h2>Avaliação de originais</h2>
+<p>Identifique a obra, registre as evidências que importam à editora e gere um parecer preliminar antes de decidir se deseja conversar com o autor.</p>
+<form id="editorialForm">
+<h3>Obra e público</h3>
+<button id="editorialUseBook" type="button" class="secondary" disabled>Usar obra selecionada no catálogo</button>
+<div class="langs"><div><label for="editorialTitle">Título da obra</label><input id="editorialTitle" name="title" required maxlength="240"></div><div><label for="editorialAuthor">Autor</label><input id="editorialAuthor" name="author" maxlength="160"></div></div>
+<label for="editorialSynopsis">Sinopse ou descrição do original</label><textarea id="editorialSynopsis" name="synopsis" maxlength="3000"></textarea>
+<label for="editorialAudience">Público e linha editorial</label><textarea id="editorialAudience" name="audience" maxlength="700" placeholder="Que leitores pretende alcançar e em que coleção a obra se encaixa?"></textarea>
+<h3>Critérios e evidências</h3><div id="editorialCriteria"></div>
+<label for="editorialRights">Situação dos direitos</label><select id="editorialRights" name="rights"><option>Por verificar</option><option>Informados como disponíveis</option><option>Com restrição informada</option></select>
+<h3>Cenário econômico opcional</h3><div class="langs">
+<div><label for="editorialFixed">Custos fixos (R$)</label><input id="editorialFixed" name="fixed" type="number" min="0" step="0.01"></div>
+<div><label for="editorialRevenue">Receita líquida por exemplar (R$)</label><input id="editorialRevenue" name="revenue" type="number" min="0" step="0.01"></div>
+<div><label for="editorialVariable">Custo variável por exemplar (R$)</label><input id="editorialVariable" name="variable" type="number" min="0" step="0.01"></div>
+<div><label for="editorialUnits">Exemplares previstos no cenário</label><input id="editorialUnits" name="units" type="number" min="0" step="1"></div></div>
+<label for="editorialDecision">Decisão do editor</label><select id="editorialDecision" name="decision"><option value="pending">Em avaliação</option><option value="contact">Conversar com o autor</option><option value="request">Investigar pendências</option><option value="pass">Não avançar neste momento</option></select>
+<label for="editorialNotes">Justificativa e próximos passos</label><textarea id="editorialNotes" name="notes" maxlength="1500"></textarea>
+<button>Gerar relatório de viabilidade</button></form>
+<p id="editorialStatus" role="status"></p><div id="editorialResult" hidden>
+<h3 id="editorialResultTitle" tabindex="-1">Parecer preliminar</h3><div id="editorialReport"></div><div class="row"><button id="editorialPdf" type="button">Baixar parecer em PDF</button><button id="editorialDocx" type="button" class="secondary">Baixar parecer em Word</button></div></div>
+<div id="editorialContact" hidden><h3>Mensagem ao autor</h3><p>Revise a mensagem antes de abrir o WhatsApp. O relatório e as notas internas ficam fora da mensagem sugerida.</p>
+<label for="editorialPhone">WhatsApp do autor, com código do país</label><input type="tel" id="editorialPhone" placeholder="+55 DDD número">
+<label for="editorialMessage">Mensagem editável</label><textarea id="editorialMessage" maxlength="1500"></textarea>
+<div class="row"><a class="button" id="editorialWhatsApp" target="_blank" rel="noopener noreferrer">Abrir mensagem no WhatsApp</a><button id="editorialCopy" class="secondary" type="button">Copiar mensagem</button></div></div>
+</section></div></main><footer><div class="wrap"><h2>Referencial teórico</h2><ul><li><a href="https://arxiv.org/abs/2510.08338">Maier et al. (2025) · Semantic Similarity Rating e intenção de compra</a></li><li><a href="https://web.stanford.edu/~jurafsky/slp3/">Jurafsky e Martin · Speech and Language Processing</a></li><li><a href="https://www.cambridge.org/core/books/the-psychology-of-survey-response/46DE3D6F7C1399BCDC78D9441C630372">Tourangeau, Rips e Rasinski · The Psychology of Survey Response</a></li><li><a href="https://www.sagepub.com/shop/buy-a-book/scale-development-5-269114">DeVellis e Thorpe · Scale Development</a></li></ul><p>A pontuação descreve a intenção expressa. A abertura da amostra é registrada à parte. O método ainda requer validação editorial com leitores.</p><a href="politicas.html">Políticas para lançamento mundial</a><p>Projeto editorial do Professor Doutor Fernando Antonio Dal Piero.</p></div></footer>
+<script src="app.js" type="module"></script></html>
